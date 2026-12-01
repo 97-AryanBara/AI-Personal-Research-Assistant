@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personal Research Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <span>Research AI</span>
+        </div>
+
+        <button class="new-research-button" onclick="newResearch()">
+            <span>＋</span> New research
+        </button>
+
+        <div class="sidebar-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" onclick="showPanel('report', this)">
+                <span>▤</span> Research Report
+            </button>
+
+            <button class="nav-item" onclick="showPanel('agents', this)">
+                <span>◈</span> Research Agents
+            </button>
+
+            <button class="nav-item" onclick="showPanel('sources', this)">
+                <span>⌕</span> Sources
+            </button>
+
+            <button class="nav-item" onclick="showPanel('historyPanel', this)">
+                <span>◷</span> Conversation History
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                Research system
+            </div>
+            <button class="clear-history-button" onclick="clearHistory()">
+                Clear conversation history
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-title">AI Research Workspace</div>
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                Ready
+            </div>
+        </header>
+
+
+        <div class="workspace">
+
+            <!-- WELCOME SCREEN -->
+            <section id="welcome" class="welcome-screen">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>What would you like to research?</h1>
+
+                <p>
+                    Ask questions, analyse documents and generate
+                    research reports with AI.
+                </p>
+
+                <div class="welcome-suggestions">
+                    <div class="suggestion-card">
+                        <span>⌕</span>
+                        <div>
+                            <strong>Explore a topic</strong>
+                            <p>Research a subject using web sources.</p>
+                        </div>
+                    </div>
+
+                    <div class="suggestion-card">
+                        <span>▤</span>
+                        <div>
+                            <strong>Analyse documents</strong>
+                            <p>Upload PDFs and ask questions about them.</p>
+                        </div>
+                    </div>
+
+                    <div class="suggestion-card">
+                        <span>◈</span>
+                        <div>
+                            <strong>Generate a report</strong>
+                            <p>Get structured research with references.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- LOADING -->
+            <section id="loadingSection" class="loading-section hidden">
+                <div class="loading-spinner"></div>
+                <h3>Researching your query</h3>
+                <p id="loadingText">Preparing research agents...</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </section>
+
+
+            <!-- REPORT PANEL -->
+            <section id="report" class="workspace-panel active">
+
+                <!-- SUBMITTED QUERY -->
+                <div id="submittedQuery" class="submitted-query hidden">
+                    <div class="query-label">YOUR QUERY</div>
+                    <div id="queryText"></div>
+                </div>
+
+                <!-- RESEARCH REPORT -->
+                <div id="answer" class="report-content"></div>
+
+            </section>
+
+
+            <!-- AGENTS PANEL -->
+            <section id="agents" class="workspace-panel">
+
+                <div class="panel-heading">
+                    <h1>Research Agents</h1>
+                    <p>Track the agents involved in your research.</p>
+                </div>
+
+                <div id="agentStatus" class="agent-list">
+                    <p class="empty-message">No research activity yet.</p>
+                </div>
+
+            </section>
+
+
+            <!-- SOURCES PANEL -->
+            <section id="sources" class="workspace-panel">
+
+                <div class="panel-heading">
+                    <h1>Research Sources</h1>
+                    <p>References and documents used in your research.</p>
+                </div>
+
+                <div id="sourcesList" class="sources-list">
+                    <p class="empty-message">No sources available yet.</p>
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY PANEL -->
+            <section id="historyPanel" class="workspace-panel">
+
+                <div class="panel-heading">
+                    <h1>Conversation History</h1>
+                    <p>Your previous research queries and responses.</p>
+                </div>
+
+                <div id="history" class="history-list">
+                    <p class="empty-message">No conversation history yet.</p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- BOTTOM QUERY BAR -->
+        <div class="composer-wrapper">
+
+            <div id="uploadStatus" class="upload-status"></div>
+
+            <div class="composer">
+
+                <input
+                    type="file"
+                    id="pdf"
+                    accept=".pdf,application/pdf"
+                    hidden
+                    onchange="uploadPDF()"
+                >
+
+                <button
+                    class="attach-button"
+                    title="Upload PDF"
+                    onclick="document.getElementById('pdf').click()"
+                >
+                    +
+                </button>
+
+                <textarea
+                    id="query"
+                    rows="1"
+                    placeholder="Ask a research question..."
+                    aria-label="Research question"
+                ></textarea>
+
+                <button
+                    id="researchButton"
+                    class="send-button"
+                    title="Submit query"
+                    onclick="research()"
+                >
+                    ↑
+                </button>
+
+            </div>
+
+            <div class="composer-footer">
+                AI-generated research may contain inaccuracies. Verify important information.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- MARKDOWN LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<!-- APPLICATION JAVASCRIPT -->
+<script src="/static/script.js"></script>
+
+</body>
+</html>

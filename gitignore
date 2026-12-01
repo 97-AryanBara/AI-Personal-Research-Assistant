@@ -1,0 +1,34 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated vector database
+chroma_db/
+
+# User-uploaded/private documents
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+
+# Editors and operating system files
+.vscode/
+.idea/
+.DS_Store
